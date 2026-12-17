@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 DIR="$WATCHEXEC_COMMON_PATH"
 FILENAME="$WATCHEXEC_WRITTEN_PATH"
 
