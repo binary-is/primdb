@@ -1,2 +1,0 @@
-#!/usr/bin/env bash
-DB_CONNECTION_STRING="$DB_CONNECTION_STRING" watchexec --emit-events-to=environment -e sql ./watcher

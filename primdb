@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+DB_CONNECTION_STRING="$1"
+
+function usage() {
+    echo "Usage: primdb <postgresql-connection-string>" >&2
+    echo "" >&2
+    exit 1
+}
+
+function error() {
+    MSG="$1"
+    echo "Error: $MSG" >&2
+    echo "" >&2
+    usage
+}
+
+if [ "$DB_CONNECTION_STRING" = "" ]; then
+    error "Missing connection string!"
+fi
+
+DB_CONNECTION_STRING="$DB_CONNECTION_STRING" watchexec --emit-events-to=environment -e sql ./watcher
